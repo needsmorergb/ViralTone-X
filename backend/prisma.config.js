@@ -7,8 +7,10 @@ export default defineConfig({
     migrations: {
         path: "prisma/migrations",
     },
-    datasource: {
-        url: process.env["DATABASE_URL"] || undefined,
-    },
+    ...(process.env["DATABASE_URL"] ? {
+        datasource: {
+            url: process.env["DATABASE_URL"],
+        },
+    } : {}),
 });
 //# sourceMappingURL=prisma.config.js.map

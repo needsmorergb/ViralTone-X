@@ -4,8 +4,8 @@ import { RankerService } from './ranker.js';
 import { AnalysisService } from './analysis.js';
 import { WriterService } from './writer.js';
 import { prisma } from '../lib/prisma.js';
-import Redis from 'ioredis';
-const connection = new Redis({
+import IORedis from 'ioredis';
+const connection = new IORedis({
     host: process.env.REDIS_HOST || 'localhost',
     port: parseInt(process.env.REDIS_PORT || '6379'),
     maxRetriesPerRequest: null,
