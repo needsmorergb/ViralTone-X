@@ -1,5 +1,5 @@
-import { v2Client } from '../lib/x';
-import { prisma } from '../lib/prisma';
+import { v2Client } from '../lib/x.js';
+import { prisma } from '../lib/prisma.js';
 
 export class CollectorService {
     async collectRecentPosts(query: string, minEngagement: number, hoursWindow: number) {

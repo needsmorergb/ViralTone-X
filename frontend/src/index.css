@@ -22,7 +22,9 @@ body {
   overflow-x: hidden;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -71,8 +73,15 @@ h1, h2, h3 {
   text-transform: uppercase;
 }
 
-.badge-active { background: rgba(0, 123, 255, 0.2); color: #007bff; }
-.badge-draft { background: rgba(255, 193, 7, 0.2); color: #ffc107; }
+.badge-active {
+  background: rgba(0, 123, 255, 0.2);
+  color: #007bff;
+}
+
+.badge-draft {
+  background: rgba(255, 193, 7, 0.2);
+  color: #ffc107;
+}
 
 button {
   cursor: pointer;
@@ -109,4 +118,33 @@ button {
   border-radius: 12px;
   margin-right: 8px;
   margin-bottom: 8px;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(0, 123, 255, 0.2);
+  border-top-color: #007bff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.recycle-spinner {
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
 }

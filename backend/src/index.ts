@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import dotenv from 'dotenv';
-import { WorkerService } from './services/worker';
+import { WorkerService } from './services/worker.js';
 
 dotenv.config();
 
@@ -19,15 +19,17 @@ workerService.startWorker();
 workerService.scheduleJob();
 
 // Routes
-import authRoutes from './routes/auth';
-import configRoutes from './routes/config';
-import postRoutes from './routes/posts';
-import draftRoutes from './routes/drafts';
+import authRoutes from './routes/auth.js';
+import configRoutes from './routes/config.js';
+import postRoutes from './routes/posts.js';
+import draftRoutes from './routes/drafts.js';
+import pipelineRoutes from './routes/pipeline.js';
 
 app.use('/auth', authRoutes);
 app.use('/config', configRoutes);
 app.use('/posts', postRoutes);
 app.use('/drafts', draftRoutes);
+app.use('/pipeline', pipelineRoutes);
 
 app.get('/health', (req, res) => res.send({ status: 'ok' }));
 

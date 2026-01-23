@@ -1,8 +1,7 @@
-import { prisma } from '../lib/prisma';
-import { Signal } from '@prisma/client';
+import { prisma } from '../lib/prisma.js';
 
 export class AnalysisService {
-    async analyzePost(postId: string, text: string): Promise<Partial<Signal>> {
+    async analyzePost(postId: string, text: string): Promise<any> {
         console.log(`Analyzing post: ${postId}`);
 
         // In a real app, this calls an LLM (Gemini/OpenAI)

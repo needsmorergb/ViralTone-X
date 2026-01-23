@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { xAppClient } from '../lib/x';
-import { prisma } from '../lib/prisma';
+import { xAppClient } from '../lib/x.js';
+import { prisma } from '../lib/prisma.js';
 
 const router = Router();
 

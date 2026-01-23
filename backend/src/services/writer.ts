@@ -1,4 +1,5 @@
-import { prisma } from '../lib/prisma';
+import { prisma } from '../lib/prisma.js';
+import { checkEligibility, checkCompliance, CONTEST_RULES, type ContestSubmissionPackage } from '../types/contest.js';
 
 export class WriterService {
     async generateArticle(insights: any) {

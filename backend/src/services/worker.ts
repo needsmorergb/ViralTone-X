@@ -1,14 +1,15 @@
 import { Queue, Worker, Job } from 'bullmq';
-import { CollectorService } from './collector';
-import { RankerService } from './ranker';
-import { AnalysisService } from './analysis';
-import { WriterService } from './writer';
-import { prisma } from '../lib/prisma';
-import IORedis from 'ioredis';
+import { CollectorService } from './collector.js';
+import { RankerService } from './ranker.js';
+import { AnalysisService } from './analysis.js';
+import { WriterService } from './writer.js';
+import { prisma } from '../lib/prisma.js';
+import Redis from 'ioredis';
 
-const connection = new IORedis({
+const connection = new Redis({
     host: process.env.REDIS_HOST || 'localhost',
     port: parseInt(process.env.REDIS_PORT || '6379'),
+    maxRetriesPerRequest: null,
 });
 
 export const pipelineQueue = new Queue('ViralTonePipeline', { connection });
@@ -38,9 +39,11 @@ export class WorkerService {
                     config?.minEngagement || 50,
                     config?.hoursWindow || 48
                 );
+                await job.updateProgress({ stage: 'Ranking Content', percent: 25 });
 
                 // 2. Rank
                 const topPosts = await this.ranker.rankPosts();
+                await job.updateProgress({ stage: 'Analyzing Signals', percent: 50 });
 
                 // 3. Analyze top signals
                 for (const post of topPosts.slice(0, 10)) {
@@ -48,6 +51,7 @@ export class WorkerService {
                 }
 
                 const insights = await this.analysis.aggregateInsights();
+                await job.updateProgress({ stage: 'Generating Draft', percent: 75 });
 
                 // 4. Generate Draft
                 const draft = await this.writer.generateArticle(insights);
